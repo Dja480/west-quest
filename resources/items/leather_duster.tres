@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/icons/items/leather_duster.svg" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+item_id = &"leather_duster"
+display_name = "Leather Duster"
+item_type = 1
+description = "Light trail armour that keeps the sun off and adds a little protection."
+icon = ExtResource("2_icon")
+max_health_bonus = 20
+max_armour_bonus = 10

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/icons/items/canvas_ammo_pouch.svg" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+item_id = &"canvas_ammo_pouch"
+display_name = "Canvas Ammo Pouch"
+item_type = 2
+gear_subtype = 2
+description = "A stitched pouch that lets the player carry extra rounds into a fight."
+icon = ExtResource("2_icon")
+ammo_capacity_bonus = 4
+reload_speed_bonus = -0.05

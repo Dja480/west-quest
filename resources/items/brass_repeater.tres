@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/icons/items/brass_repeater.svg" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+item_id = &"brass_repeater"
+display_name = "Brass Repeater"
+item_type = 0
+description = "A heavier steampunk rifle with a brass receiver and better stopping power."
+icon = ExtResource("2_icon")
+damage_bonus = 8
+ammo_capacity_bonus = 2
+fire_rate_bonus = 0.1
+piercing_chance_bonus = 0.2

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/icons/items/quickdraw_holster.svg" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+item_id = &"quickdraw_holster"
+display_name = "Quickdraw Holster"
+item_type = 2
+gear_subtype = 1
+description = "A low-slung holster built for fast reloads and quick follow-up shots."
+icon = ExtResource("2_icon")
+reload_speed_bonus = 0.2
+fire_rate_bonus = 0.1

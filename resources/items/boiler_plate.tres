@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/icons/items/boiler_plate.svg" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+item_id = &"boiler_plate"
+display_name = "Boiler Plate"
+item_type = 1
+description = "Heavy riveted armour. Slower-looking, tougher-feeling, and built for trouble."
+icon = ExtResource("2_icon")
+max_armour_bonus = 45
+max_stamina_bonus = -10

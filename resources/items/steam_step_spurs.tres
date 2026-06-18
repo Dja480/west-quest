@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/icons/items/steam_step_spurs.svg" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+item_id = &"steam_step_spurs"
+display_name = "Steam-Step Spurs"
+item_type = 2
+gear_subtype = 0
+description = "Pressure-fed spurs that make dodge rolls a little sharper without getting out of control."
+icon = ExtResource("2_icon")
+max_stamina_bonus = 20
+roll_speed_bonus = 0.08

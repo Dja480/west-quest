@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/icons/items/lucky_spur.svg" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+item_id = &"lucky_spur"
+display_name = "Lucky Spur"
+item_type = 2
+gear_subtype = 3
+description = "A brass spur carried for luck. It adds a small edge in a fight."
+icon = ExtResource("2_icon")
+damage_bonus = 1
+max_armour_bonus = 5
+crit_chance_bonus = 0.1

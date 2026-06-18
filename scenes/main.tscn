@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="2_hud"]
+[ext_resource type="Script" path="res://scripts/ui/inventory_menu.gd" id="3_inventory_menu"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(576, 324)
+
+[node name="GameHud" type="CanvasLayer" parent="."]
+script = ExtResource("2_hud")
+
+[node name="InventoryMenu" type="CanvasLayer" parent="."]
+layer = 5
+script = ExtResource("3_inventory_menu")

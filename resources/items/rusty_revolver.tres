@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/icons/items/rusty_revolver.svg" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+item_id = &"rusty_revolver"
+display_name = "Rusty Revolver"
+item_type = 0
+description = "A worn frontier sidearm. Reliable enough for the start of the trail."
+icon = ExtResource("2_icon")
+damage_bonus = 4
