@@ -1,7 +1,7 @@
 [gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/player_placeholder/circle_directional_sheet.png" id="2_circle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/armadillo/armadillo_directional_sheet_padded.png" id="2_armadillo"]
 [ext_resource type="Script" path="res://scripts/player_stats.gd" id="3_stats"]
 [ext_resource type="Script" path="res://scripts/player_inventory.gd" id="4_inventory"]
 [ext_resource type="Resource" path="res://resources/items/rusty_revolver.tres" id="5_revolver"]
@@ -21,9 +21,15 @@ script = ExtResource("1_script")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1
-texture = ExtResource("2_circle")
+texture = ExtResource("2_armadillo")
 region_enabled = true
-region_rect = Rect2(0, 192, 64, 64)
+region_rect = Rect2(0, 960, 192, 320)
+scale = Vector2(0.5, 0.5)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.7, 0.7)
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_player")

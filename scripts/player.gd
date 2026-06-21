@@ -1,26 +1,27 @@
 class_name PlayerController
 extends CharacterBody2D
 
-signal facing_changed(facing_direction: FacingDirection)
+signal facing_changed(sprite_direction: SpriteDirection)
 
-enum FacingDirection {
-	UP_RIGHT,
-	UP_LEFT,
-	DOWN_LEFT,
-	DOWN_RIGHT,
+enum SpriteDirection {
+	TOP_LEFT,
+	TOP_RIGHT,
+	BOTTOM_LEFT,
+	BOTTOM_RIGHT,
 }
 
-const FRAME_SIZE := Vector2i(64, 64)
-const FRAME_UP_RIGHT := [Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0)]
-const FRAME_UP_LEFT := [Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 1)]
-const FRAME_DOWN_LEFT := [Vector2i(0, 2), Vector2i(1, 2), Vector2i(2, 2), Vector2i(3, 2)]
-const FRAME_DOWN_RIGHT := [Vector2i(0, 3), Vector2i(1, 3), Vector2i(2, 3), Vector2i(3, 3)]
+const FRAME_SIZE := Vector2i(192, 320)
+const RUN_FRAME_COLUMNS := [0, 1, 2, 3]
+const ROLL_FRAME_COLUMNS := [4, 5, 6, 5]
+const ATTACK_FRAME_COLUMNS := [7, 8, 9, 10]
 
 @export var move_speed: float = 260.0
-@export var walk_frames_per_second: float = 8.0
-@export var roll_speed: float = 430.0
-@export var roll_duration: float = 0.28
+@export var walk_frames_per_second: float = 12.0
+@export var roll_speed: float = 520.0
+@export var roll_duration: float = 0.42
 @export var roll_stamina_cost: int = 15
+@export var attack_duration: float = 0.34
+@export var attack_move_speed: float = 75.0
 @export var stamina_regen_delay: float = 2.5
 @export var stamina_regen_per_second: float = 35.0
 
@@ -28,7 +29,7 @@ const FRAME_DOWN_RIGHT := [Vector2i(0, 3), Vector2i(1, 3), Vector2i(2, 3), Vecto
 @onready var _stats := get_node_or_null("Stats") as PlayerStats
 
 var move_input: Vector2 = Vector2.ZERO
-var facing_direction := FacingDirection.DOWN_RIGHT
+var sprite_direction := SpriteDirection.BOTTOM_RIGHT
 
 var _facing_axis := Vector2i(1, 1)
 var _walk_frame_index := 0
@@ -39,6 +40,9 @@ var _roll_direction := Vector2.ZERO
 var _roll_time_left := 0.0
 var _roll_elapsed := 0.0
 var _roll_spin_direction := 1.0
+var _is_attacking := false
+var _attack_time_left := 0.0
+var _attack_elapsed := 0.0
 var _stamina_regen_delay_left := 0.0
 var _stamina_regen_accumulator := 0.0
 
@@ -54,14 +58,18 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("dodge"):
 		_try_start_roll()
+	if Input.is_action_just_pressed("attack"):
+		_try_start_attack()
 
 	if _is_rolling:
 		_update_roll(delta)
+	elif _is_attacking:
+		_update_attack(delta)
 	else:
 		velocity = move_input * move_speed
 
 		if move_input != Vector2.ZERO:
-			_update_facing(move_input)
+			_update_sprite_direction(move_input)
 			_update_walk_animation(delta)
 		else:
 			_reset_walk_animation()
@@ -70,7 +78,7 @@ func _physics_process(delta: float) -> void:
 	_update_stamina_regen(delta)
 
 
-func _update_facing(input_direction: Vector2) -> void:
+func _update_sprite_direction(input_direction: Vector2) -> void:
 	if input_direction.x < 0.0:
 		_facing_axis.x = -1
 	elif input_direction.x > 0.0:
@@ -81,14 +89,14 @@ func _update_facing(input_direction: Vector2) -> void:
 	elif input_direction.y > 0.0:
 		_facing_axis.y = 1
 
-	var next_facing := _facing_from_axis()
-	if next_facing == facing_direction:
+	var next_direction := _direction_from_axes()
+	if next_direction == sprite_direction:
 		return
 
-	facing_direction = next_facing
+	sprite_direction = next_direction
 	_walk_frame_index = 0
 	_walk_frame_timer = 0.0
-	facing_changed.emit(facing_direction)
+	facing_changed.emit(sprite_direction)
 
 
 func _update_walk_animation(delta: float) -> void:
@@ -110,6 +118,33 @@ func _reset_walk_animation() -> void:
 	_apply_animation_frame(_get_idle_frame())
 
 
+func _try_start_attack() -> void:
+	if _is_rolling or _is_attacking:
+		return
+	if move_input != Vector2.ZERO:
+		_update_sprite_direction(move_input)
+
+	_is_attacking = true
+	_attack_time_left = attack_duration
+	_attack_elapsed = 0.0
+	_apply_animation_frame(_get_attack_frames()[0])
+
+
+func _update_attack(delta: float) -> void:
+	_attack_time_left -= delta
+	_attack_elapsed += delta
+	velocity = move_input * attack_move_speed
+
+	var progress := clampf(_attack_elapsed / maxf(attack_duration, 0.01), 0.0, 1.0)
+	var frame_index := mini(floori(progress * _get_attack_frames().size()), _get_attack_frames().size() - 1)
+	_apply_animation_frame(_get_attack_frames()[frame_index])
+
+	if _attack_time_left <= 0.0:
+		_is_attacking = false
+		velocity = Vector2.ZERO
+		_reset_walk_animation()
+
+
 func _try_start_roll() -> void:
 	if _is_rolling or _stats == null:
 		return
@@ -123,8 +158,8 @@ func _try_start_roll() -> void:
 	_roll_elapsed = 0.0
 	_roll_spin_direction = -1.0 if _roll_direction.x < 0.0 else 1.0
 	_is_rolling = true
-	_update_facing(_roll_direction)
-	_apply_animation_frame(_get_idle_frame())
+	_update_sprite_direction(_roll_direction)
+	_apply_animation_frame(_get_roll_frames()[0])
 
 
 func _update_roll(delta: float) -> void:
@@ -135,12 +170,16 @@ func _update_roll(delta: float) -> void:
 		_end_roll()
 		return
 
+	var roll_progress := clampf(_roll_elapsed / maxf(roll_duration, 0.01), 0.0, 1.0)
+	var frame_index := mini(floori(roll_progress * _get_roll_frames().size()), _get_roll_frames().size() - 1)
+	_apply_animation_frame(_get_roll_frames()[frame_index])
+
 	var stat_roll_speed := 1.0
 	if _stats != null:
 		stat_roll_speed = _stats.roll_speed
 
 	velocity = _roll_direction * roll_speed * stat_roll_speed
-	_update_roll_visual()
+	_update_roll_visual(roll_progress)
 
 
 func _end_roll() -> void:
@@ -151,11 +190,10 @@ func _end_roll() -> void:
 	_reset_walk_animation()
 
 
-func _update_roll_visual() -> void:
-	var roll_progress := 1.0 - (_roll_time_left / maxf(roll_duration, 0.01))
+func _update_roll_visual(roll_progress: float) -> void:
 	var squash := sin(roll_progress * PI)
-	_sprite.rotation = _roll_spin_direction * TAU * 1.25 * roll_progress
-	_sprite.scale = _base_sprite_scale * Vector2(1.0 + 0.10 * squash, 1.0 - 0.08 * squash)
+	_sprite.rotation = 0.0
+	_sprite.scale = _base_sprite_scale * Vector2(1.0 + 0.06 * squash, 1.0 - 0.05 * squash)
 
 
 func _get_roll_direction() -> Vector2:
@@ -182,11 +220,11 @@ func _update_stamina_regen(delta: float) -> void:
 	_stats.restore_stamina(stamina_to_restore)
 
 
-func _facing_from_axis() -> FacingDirection:
+func _direction_from_axes() -> SpriteDirection:
 	if _facing_axis.y < 0:
-		return FacingDirection.UP_LEFT if _facing_axis.x < 0 else FacingDirection.UP_RIGHT
+		return SpriteDirection.TOP_LEFT if _facing_axis.x < 0 else SpriteDirection.TOP_RIGHT
 
-	return FacingDirection.DOWN_LEFT if _facing_axis.x < 0 else FacingDirection.DOWN_RIGHT
+	return SpriteDirection.BOTTOM_LEFT if _facing_axis.x < 0 else SpriteDirection.BOTTOM_RIGHT
 
 
 func _get_idle_frame() -> Vector2i:
@@ -194,15 +232,25 @@ func _get_idle_frame() -> Vector2i:
 
 
 func _get_walk_frames() -> Array:
-	match facing_direction:
-		FacingDirection.UP_RIGHT:
-			return FRAME_UP_RIGHT
-		FacingDirection.UP_LEFT:
-			return FRAME_UP_LEFT
-		FacingDirection.DOWN_LEFT:
-			return FRAME_DOWN_LEFT
-		_:
-			return FRAME_DOWN_RIGHT
+	return _get_frames(RUN_FRAME_COLUMNS)
+
+
+func _get_roll_frames() -> Array:
+	return _get_frames(ROLL_FRAME_COLUMNS)
+
+
+func _get_attack_frames() -> Array:
+	return _get_frames(ATTACK_FRAME_COLUMNS)
+
+
+func _get_frames(columns: Array) -> Array:
+	# The sheet itself is ordered top-left, top-right, bottom-left, bottom-right.
+	var row := int(sprite_direction)
+
+	var frames: Array[Vector2i] = []
+	for column in columns:
+		frames.append(Vector2i(int(column), row))
+	return frames
 
 
 func _apply_animation_frame(frame_coords: Vector2i) -> void:
