@@ -1,3 +1,5 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+addons/ziva_agent/bin/windows_x86_64/~libziva_agent.windows.release.x86_64.dll~RFbd382f8.TMP
+addons/ziva_agent/bin/windows_x86_64/~libziva_agent.windows.release.x86_64.dll~RFbd382f8.TMP
