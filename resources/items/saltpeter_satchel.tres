@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/canvas_ammo_pouch.svg" id="1_ypkiu"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_6fpnt"]
+
+[resource]
+script = ExtResource("2_6fpnt")
+item_id = &"saltpeter_satchel"
+display_name = "Saltpeter Satchel"
+gear_subtype = 2
+combat_class = 4
+description = "Gear — enough powder for an endless trail."
+icon = ExtResource("1_ypkiu")
+ammo_capacity_bonus = 18
+piercing_chance_bonus = 0.08

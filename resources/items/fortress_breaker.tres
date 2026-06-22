@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/rusty_revolver.svg" id="1_k43id"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_d4qox"]
+
+[resource]
+script = ExtResource("2_d4qox")
+item_id = &"fortress_breaker"
+display_name = "Fortress Breaker"
+item_type = 0
+combat_class = 2
+description = "Heavy melee weapon — slow, decisive, and brutal."
+icon = ExtResource("1_k43id")
+damage_bonus = 9
+max_armour_bonus = 3
+move_speed_bonus = -0.12
+attack_style = 2
+attack_duration = 0.54
+attack_move_multiplier = 0.18
+attack_reach = 98.0
+attack_color = Color(0.84705883, 0.8509804, 0.8745098, 1)

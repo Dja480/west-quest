@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/quickdraw_holster.svg" id="1_64k30"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_8lk3u"]
+
+[resource]
+script = ExtResource("2_8lk3u")
+item_id = &"imperial_weapon_belt"
+display_name = "Imperial Weapon Belt"
+gear_subtype = 1
+combat_class = 2
+description = "Gear — distributes the weight of heavy steel."
+icon = ExtResource("1_64k30")
+max_armour_bonus = 5
+max_stamina_bonus = 8

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/canvas_ammo_pouch.svg" id="1_qol0o"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_8imf0"]
+
+[resource]
+script = ExtResource("2_8imf0")
+item_id = &"trail_pack"
+display_name = "Trail Pack"
+gear_subtype = 2
+combat_class = 1
+description = "Gear — provisions for long marches."
+icon = ExtResource("1_qol0o")
+max_health_bonus = 8
+max_stamina_bonus = 8

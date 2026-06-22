@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/rusty_revolver.svg" id="1_lkfos"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_mal2j"]
+
+[resource]
+script = ExtResource("2_mal2j")
+item_id = &"verdant_ashbow"
+display_name = "Verdant Ashbow"
+item_type = 0
+combat_class = 3
+description = "Bow ranger weapon — arrows are infinite while equipped."
+icon = ExtResource("1_lkfos")
+damage_bonus = 4
+crit_chance_bonus = 0.05
+attack_style = 3
+attack_duration = 0.37
+attack_move_multiplier = 0.42
+projectile_speed = 780.0
+attack_color = Color(0.68235296, 0.8862745, 0.41568628, 1)
+uses_infinite_ammo = true

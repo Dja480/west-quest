@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/leather_duster.svg" id="1_jtby4"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_trake"]
+
+[resource]
+script = ExtResource("2_trake")
+item_id = &"fortress_plate"
+display_name = "Fortress Plate"
+item_type = 1
+combat_class = 2
+description = "Heavy knight armour from the mountain fortresses."
+icon = ExtResource("1_jtby4")
+max_health_bonus = 30
+max_armour_bonus = 26
+move_speed_bonus = -0.22
+roll_speed_bonus = -0.12

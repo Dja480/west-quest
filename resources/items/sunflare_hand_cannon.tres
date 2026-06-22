@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/rusty_revolver.svg" id="1_p0aus"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_n773u"]
+
+[resource]
+script = ExtResource("2_n773u")
+item_id = &"sunflare_hand_cannon"
+display_name = "Sunflare Hand Cannon"
+item_type = 0
+combat_class = 4
+description = "Powderhand weapon — fires an unlimited sun-hot shot."
+icon = ExtResource("1_p0aus")
+damage_bonus = 7
+piercing_chance_bonus = 0.12
+armour_piercing_bonus = 0.14
+attack_style = 4
+attack_duration = 0.47
+attack_move_multiplier = 0.26
+projectile_speed = 680.0
+attack_color = Color(1, 0.69411767, 0.3019608, 1)
+uses_infinite_ammo = true

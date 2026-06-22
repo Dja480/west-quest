@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/canvas_ammo_pouch.svg" id="1_dtisu"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_rmbc3"]
+
+[resource]
+script = ExtResource("2_rmbc3")
+item_id = &"siege_kit"
+display_name = "Siege Kit"
+gear_subtype = 2
+combat_class = 2
+description = "Gear — tools and supplies for a long hold."
+icon = ExtResource("1_dtisu")
+max_health_bonus = 15
+max_armour_bonus = 5
+piercing_chance_bonus = 0.05

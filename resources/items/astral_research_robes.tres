@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/leather_duster.svg" id="1_k8xwv"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_mm7pa"]
+
+[resource]
+script = ExtResource("2_mm7pa")
+item_id = &"astral_research_robes"
+display_name = "Astral Research Robes"
+item_type = 1
+description = "Mage armour woven with quiet starlight."
+icon = ExtResource("1_k8xwv")
+max_health_bonus = 10
+max_armour_bonus = 4
+max_stamina_bonus = 15
+move_speed_bonus = 0.05

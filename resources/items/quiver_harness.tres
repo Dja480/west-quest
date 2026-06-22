@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/quickdraw_holster.svg" id="1_cadug"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_fkctw"]
+
+[resource]
+script = ExtResource("2_fkctw")
+item_id = &"quiver_harness"
+display_name = "Quiver Harness"
+gear_subtype = 1
+combat_class = 3
+description = "Gear — keeps a fast draw clear and balanced."
+icon = ExtResource("1_cadug")
+fire_rate_bonus = 0.12
+move_speed_bonus = 0.06

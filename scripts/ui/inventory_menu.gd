@@ -120,7 +120,6 @@ func _build_ui() -> void:
 		["Weapons", "weapons", ItemData.ItemType.WEAPON, -1],
 		["Armour", "armour", ItemData.ItemType.ARMOUR, -1],
 		["Gear", "gear", ItemData.ItemType.GEAR, -1],
-		["Holsters", "holsters", ItemData.ItemType.GEAR, ItemData.GearSubtype.HOLSTER],
 		["Ammo Pouches", "ammo_pouches", ItemData.ItemType.GEAR, ItemData.GearSubtype.AMMO_POUCH],
 		["Trinkets", "trinkets", ItemData.ItemType.GEAR, ItemData.GearSubtype.TRINKET],
 	]
@@ -357,6 +356,7 @@ func _refresh_current_stats() -> void:
 		+ "Fire Rate %s\n"
 		+ "Crit Chance %s\n"
 		+ "Crit Damage %s\n"
+		+ "Move Speed %s\n"
 		+ "Roll Speed %s\n"
 		+ "Piercing %s\n"
 		+ "Armour Piercing %s"
@@ -373,6 +373,7 @@ func _refresh_current_stats() -> void:
 		_format_multiplier(_stats.fire_rate),
 		_format_percent(_stats.crit_chance),
 		_format_multiplier(_stats.crit_damage),
+		_format_multiplier(_stats.move_speed),
 		_format_multiplier(_stats.roll_speed),
 		_format_percent(_stats.piercing_chance),
 		_format_percent(_stats.armour_piercing),
@@ -388,10 +389,11 @@ func _equip_selected_item() -> void:
 
 
 func _get_item_type_label(item: ItemData) -> String:
+	var category := item.get_type_name()
 	if item.item_type == ItemData.ItemType.GEAR:
-		return "Gear / %s" % item.get_gear_subtype_name()
+		category = "Gear / %s" % item.get_gear_subtype_name()
 
-	return item.get_type_name()
+	return "%s - %s" % [category, item.get_combat_class_name()]
 
 
 func _format_percent(value: float) -> String:

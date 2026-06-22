@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/lucky_spur.svg" id="1_2o5pj"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_ripqg"]
+
+[resource]
+script = ExtResource("2_ripqg")
+item_id = &"comet_locket"
+display_name = "Comet Locket"
+gear_subtype = 3
+description = "Trinket — turns a little fear into focus."
+icon = ExtResource("1_2o5pj")
+crit_chance_bonus = 0.06
+crit_damage_bonus = 0.2

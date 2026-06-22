@@ -14,6 +14,7 @@ signal died
 @export_range(0.0, 1.0, 0.01) var base_crit_chance: float = 0.05
 @export var base_crit_damage: float = 1.5
 @export var base_max_stamina: int = 100
+@export var base_move_speed: float = 1.0
 @export var base_roll_speed: float = 1.0
 @export_range(0.0, 1.0, 0.01) var base_piercing_chance: float = 0.0
 @export_range(0.0, 1.0, 0.01) var base_armour_piercing: float = 0.0
@@ -31,6 +32,7 @@ var crit_chance: float = 0.0
 var crit_damage: float = 0.0
 var max_stamina: int = 0
 var current_stamina: int = 0
+var move_speed: float = 1.0
 var roll_speed: float = 0.0
 var piercing_chance: float = 0.0
 var armour_piercing: float = 0.0
@@ -51,6 +53,7 @@ func reset_to_base() -> void:
 	crit_chance = base_crit_chance
 	crit_damage = base_crit_damage
 	max_stamina = base_max_stamina
+	move_speed = base_move_speed
 	roll_speed = base_roll_speed
 	piercing_chance = base_piercing_chance
 	armour_piercing = base_armour_piercing
@@ -79,6 +82,7 @@ func apply_equipment(equipped_items: Array[ItemData]) -> void:
 	crit_chance = base_crit_chance
 	crit_damage = base_crit_damage
 	max_stamina = base_max_stamina
+	move_speed = base_move_speed
 	roll_speed = base_roll_speed
 	piercing_chance = base_piercing_chance
 	armour_piercing = base_armour_piercing
@@ -96,6 +100,7 @@ func apply_equipment(equipped_items: Array[ItemData]) -> void:
 		crit_chance += item.crit_chance_bonus
 		crit_damage += item.crit_damage_bonus
 		max_stamina += item.max_stamina_bonus
+		move_speed += item.move_speed_bonus
 		roll_speed += item.roll_speed_bonus
 		piercing_chance += item.piercing_chance_bonus
 		armour_piercing += item.armour_piercing_bonus
@@ -109,6 +114,7 @@ func apply_equipment(equipped_items: Array[ItemData]) -> void:
 	crit_chance = clampf(crit_chance, 0.0, 1.0)
 	crit_damage = maxf(crit_damage, 1.0)
 	max_stamina = maxi(max_stamina, 1)
+	move_speed = maxf(move_speed, 0.15)
 	roll_speed = maxf(roll_speed, 0.1)
 	piercing_chance = clampf(piercing_chance, 0.0, 1.0)
 	armour_piercing = clampf(armour_piercing, 0.0, 1.0)

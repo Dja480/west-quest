@@ -5,6 +5,7 @@ signal inventory_changed
 signal equipment_changed
 
 @export var starter_items: Array[ItemData] = []
+@export var starter_item_paths: PackedStringArray = []
 @export var gear_slot_count: int = 2
 @export var trinket_slot_count: int = 1
 
@@ -18,6 +19,10 @@ var _equipped_trinkets: Array[ItemData] = []
 
 
 func _ready() -> void:
+	for item_path in starter_item_paths:
+		var loaded_item := load(item_path) as ItemData
+		if loaded_item != null:
+			collect_item(loaded_item)
 	for item in starter_items:
 		collect_item(item)
 
@@ -100,6 +105,14 @@ func get_equipped_item(item_type: int) -> ItemData:
 				return _equipped_gear[0]
 
 	return null
+
+
+func get_equipped_weapon() -> ItemData:
+	return _equipped_weapon
+
+
+func get_active_combat_class() -> int:
+	return _equipped_weapon.combat_class if _equipped_weapon != null else ItemData.CombatClass.MELEE_LIGHT
 
 
 func get_equipped_gear_items() -> Array[ItemData]:

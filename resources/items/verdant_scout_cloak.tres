@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/leather_duster.svg" id="1_ajok5"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_axr2p"]
+
+[resource]
+script = ExtResource("2_axr2p")
+item_id = &"verdant_scout_cloak"
+display_name = "Verdant Scout Cloak"
+item_type = 1
+combat_class = 3
+description = "Ranger armour that makes the wearer harder to follow."
+icon = ExtResource("1_ajok5")
+max_health_bonus = 5
+max_armour_bonus = 3
+move_speed_bonus = 0.16
+roll_speed_bonus = 0.22

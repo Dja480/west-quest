@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/rusty_revolver.svg" id="1_1h7ad"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_hgjfh"]
+
+[resource]
+script = ExtResource("2_hgjfh")
+item_id = &"astral_focus_staff"
+display_name = "Astral Focus Staff"
+item_type = 0
+description = "Mage weapon — fires a focused astral bolt."
+icon = ExtResource("1_1h7ad")
+damage_bonus = 3
+max_stamina_bonus = 12
+attack_style = 0
+attack_duration = 0.42
+attack_move_multiplier = 0.32
+projectile_speed = 650.0
+attack_color = Color(0.7058824, 0.5254902, 1, 1)
+uses_infinite_ammo = true

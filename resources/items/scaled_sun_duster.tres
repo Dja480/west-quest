@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/leather_duster.svg" id="1_h534w"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_1qsxk"]
+
+[resource]
+script = ExtResource("2_1qsxk")
+item_id = &"scaled_sun_duster"
+display_name = "Scaled Sun Duster"
+item_type = 1
+combat_class = 4
+description = "Powderhand armour from the bright desert kingdoms."
+icon = ExtResource("1_h534w")
+max_health_bonus = 12
+max_armour_bonus = 8
+fire_rate_bonus = 0.05
+move_speed_bonus = 0.03

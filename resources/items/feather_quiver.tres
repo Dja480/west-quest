@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/canvas_ammo_pouch.svg" id="1_rviuv"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_h7ls8"]
+
+[resource]
+script = ExtResource("2_h7ls8")
+item_id = &"feather_quiver"
+display_name = "Feather Quiver"
+gear_subtype = 2
+combat_class = 3
+description = "Gear — light arrows with no shortage."
+icon = ExtResource("1_rviuv")
+ammo_capacity_bonus = 20
+reload_speed_bonus = 0.18
+roll_speed_bonus = 0.08

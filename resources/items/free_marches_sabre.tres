@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/rusty_revolver.svg" id="1_8duen"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_1j1lx"]
+
+[resource]
+script = ExtResource("2_1j1lx")
+item_id = &"free_marches_sabre"
+display_name = "Free Marches Sabre"
+item_type = 0
+combat_class = 1
+description = "Light melee weapon — a quick fencing sabre."
+icon = ExtResource("1_8duen")
+damage_bonus = 4
+crit_chance_bonus = 0.08
+attack_duration = 0.29
+attack_move_multiplier = 0.48
+attack_reach = 70.0
+attack_color = Color(0.96862745, 0.8509804, 0.54509807, 1)

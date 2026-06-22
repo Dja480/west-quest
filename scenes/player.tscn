@@ -1,17 +1,9 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=6 format=3]
 
-[ext_resource type="Script" path="res://scripts/player.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/armadillo/armadillo_directional_sheet_padded.png" id="2_armadillo"]
+[ext_resource type="Script" path="res://scripts/player_combat.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/armadillo/armadillo_directional_sheet_safe.png" id="2_armadillo"]
 [ext_resource type="Script" path="res://scripts/player_stats.gd" id="3_stats"]
 [ext_resource type="Script" path="res://scripts/player_inventory.gd" id="4_inventory"]
-[ext_resource type="Resource" path="res://resources/items/rusty_revolver.tres" id="5_revolver"]
-[ext_resource type="Resource" path="res://resources/items/leather_duster.tres" id="6_duster"]
-[ext_resource type="Resource" path="res://resources/items/lucky_spur.tres" id="7_spur"]
-[ext_resource type="Resource" path="res://resources/items/brass_repeater.tres" id="8_repeater"]
-[ext_resource type="Resource" path="res://resources/items/boiler_plate.tres" id="9_boiler"]
-[ext_resource type="Resource" path="res://resources/items/quickdraw_holster.tres" id="10_holster"]
-[ext_resource type="Resource" path="res://resources/items/canvas_ammo_pouch.tres" id="11_pouch"]
-[ext_resource type="Resource" path="res://resources/items/steam_step_spurs.tres" id="12_spurs"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_player"]
 radius = 24.0
@@ -39,4 +31,4 @@ script = ExtResource("3_stats")
 
 [node name="Inventory" type="Node" parent="."]
 script = ExtResource("4_inventory")
-starter_items = Array[Resource]([ExtResource("5_revolver"), ExtResource("6_duster"), ExtResource("10_holster"), ExtResource("11_pouch"), ExtResource("7_spur"), ExtResource("12_spurs"), ExtResource("8_repeater"), ExtResource("9_boiler")])
+starter_item_paths = PackedStringArray("res://resources/items/astral_focus_staff.tres", "res://resources/items/astral_research_robes.tres", "res://resources/items/focus_harness.tres", "res://resources/items/rune_satchel.tres", "res://resources/items/comet_locket.tres", "res://resources/items/free_marches_sabre.tres", "res://resources/items/traveller_leathers.tres", "res://resources/items/blade_baldric.tres", "res://resources/items/trail_pack.tres", "res://resources/items/lucky_spur_charm.tres", "res://resources/items/fortress_breaker.tres", "res://resources/items/fortress_plate.tres", "res://resources/items/imperial_weapon_belt.tres", "res://resources/items/siege_kit.tres", "res://resources/items/iron_oath_seal.tres", "res://resources/items/verdant_ashbow.tres", "res://resources/items/verdant_scout_cloak.tres", "res://resources/items/quiver_harness.tres", "res://resources/items/feather_quiver.tres", "res://resources/items/riverstone_token.tres", "res://resources/items/sunflare_hand_cannon.tres", "res://resources/items/scaled_sun_duster.tres", "res://resources/items/powder_belt.tres", "res://resources/items/saltpeter_satchel.tres", "res://resources/items/thunderprint_shard.tres")

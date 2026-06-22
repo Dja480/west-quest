@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/lucky_spur.svg" id="1_8ndqp"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_xx6mx"]
+
+[resource]
+script = ExtResource("2_xx6mx")
+item_id = &"thunderprint_shard"
+display_name = "Thunderprint Shard"
+gear_subtype = 3
+combat_class = 4
+description = "Trinket — leaves a crack of thunder in each shot."
+icon = ExtResource("1_8ndqp")
+crit_chance_bonus = 0.05
+crit_damage_bonus = 0.25

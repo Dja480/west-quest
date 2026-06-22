@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/leather_duster.svg" id="1_skm8h"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_4ss48"]
+
+[resource]
+script = ExtResource("2_4ss48")
+item_id = &"traveller_leathers"
+display_name = "Traveller Leathers"
+item_type = 1
+combat_class = 1
+description = "Light armour made for crossing wild borders."
+icon = ExtResource("1_skm8h")
+max_health_bonus = 6
+max_armour_bonus = 6
+move_speed_bonus = 0.1
+roll_speed_bonus = 0.12

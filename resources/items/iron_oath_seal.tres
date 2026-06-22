@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/lucky_spur.svg" id="1_r7qux"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_a0aau"]
+
+[resource]
+script = ExtResource("2_a0aau")
+item_id = &"iron_oath_seal"
+display_name = "Iron Oath Seal"
+gear_subtype = 3
+combat_class = 2
+description = "Trinket — the promise to stand fast."
+icon = ExtResource("1_r7qux")
+max_armour_bonus = 6
+max_stamina_bonus = 12

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/lucky_spur.svg" id="1_8xrui"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_vf4am"]
+
+[resource]
+script = ExtResource("2_vf4am")
+item_id = &"riverstone_token"
+display_name = "Riverstone Token"
+gear_subtype = 3
+combat_class = 3
+description = "Trinket — a current that keeps you moving."
+icon = ExtResource("1_8xrui")
+crit_chance_bonus = 0.05
+move_speed_bonus = 0.07

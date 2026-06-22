@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://dyqpsckkd4n06"]
 
-[ext_resource type="TileSet" uid="uid://di7vcsdggemwt" path="res://tilesets/west_quest_world.tres" id="1_tileset"]
+[ext_resource type="TileSet" path="res://tilesets/west_quest_world.tres" id="1_tileset"]
 
 [node name="WorldEditor" type="Node2D" unique_id=42811785]
 

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/lucky_spur.svg" id="1_aju3y"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_mwipa"]
+
+[resource]
+script = ExtResource("2_mwipa")
+item_id = &"lucky_spur_charm"
+display_name = "Lucky Spur Charm"
+gear_subtype = 3
+combat_class = 1
+description = "Trinket — a fortunate step at the right moment."
+icon = ExtResource("1_aju3y")
+crit_chance_bonus = 0.07
+roll_speed_bonus = 0.1

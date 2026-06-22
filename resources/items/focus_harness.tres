@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/quickdraw_holster.svg" id="1_dcisc"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_24six"]
+
+[resource]
+script = ExtResource("2_24six")
+item_id = &"focus_harness"
+display_name = "Focus Harness"
+gear_subtype = 1
+description = "Gear — keeps spell focuses ready."
+icon = ExtResource("1_dcisc")
+fire_rate_bonus = 0.08
+max_stamina_bonus = 8

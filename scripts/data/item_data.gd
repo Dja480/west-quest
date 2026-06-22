@@ -14,10 +14,27 @@ enum GearSubtype {
 	TRINKET,
 }
 
+enum CombatClass {
+	MAGE,
+	MELEE_LIGHT,
+	MELEE_HEAVY,
+	RANGED_BOW,
+	POWDERHAND,
+}
+
+enum AttackStyle {
+	MAGIC_BOLT,
+	LIGHT_MELEE,
+	HEAVY_MELEE,
+	ARROW,
+	POWDER_SHOT,
+}
+
 @export var item_id: StringName
 @export var display_name: String = "New Item"
 @export var item_type := ItemType.GEAR
 @export var gear_subtype := GearSubtype.GENERAL
+@export var combat_class := CombatClass.MAGE
 @export_multiline var description: String = ""
 @export var icon: Texture2D
 @export var damage_bonus: int = 0
@@ -29,9 +46,17 @@ enum GearSubtype {
 @export_range(-1.0, 1.0, 0.01) var crit_chance_bonus: float = 0.0
 @export var crit_damage_bonus: float = 0.0
 @export var max_stamina_bonus: int = 0
+@export_range(-0.8, 2.0, 0.01) var move_speed_bonus: float = 0.0
 @export var roll_speed_bonus: float = 0.0
 @export_range(-1.0, 1.0, 0.01) var piercing_chance_bonus: float = 0.0
 @export_range(-1.0, 1.0, 0.01) var armour_piercing_bonus: float = 0.0
+@export var attack_style := AttackStyle.LIGHT_MELEE
+@export_range(0.12, 1.5, 0.01) var attack_duration: float = 0.34
+@export_range(0.05, 1.0, 0.01) var attack_move_multiplier: float = 0.30
+@export_range(32.0, 200.0, 1.0) var attack_reach: float = 72.0
+@export_range(150.0, 1200.0, 1.0) var projectile_speed: float = 600.0
+@export var attack_color := Color("f4c06c")
+@export var uses_infinite_ammo: bool = false
 
 
 func get_type_name() -> String:
@@ -57,6 +82,20 @@ func get_gear_subtype_name() -> String:
 			return "General"
 
 
+func get_combat_class_name() -> String:
+	match combat_class:
+		CombatClass.MAGE:
+			return "Mage"
+		CombatClass.MELEE_LIGHT:
+			return "Melee - Light"
+		CombatClass.MELEE_HEAVY:
+			return "Melee - Heavy"
+		CombatClass.RANGED_BOW:
+			return "Ranged - Bow"
+		_:
+			return "Powderhand"
+
+
 func get_stat_lines() -> PackedStringArray:
 	var lines := PackedStringArray()
 
@@ -78,6 +117,8 @@ func get_stat_lines() -> PackedStringArray:
 		lines.append(_format_percent_bonus("Crit Damage", crit_damage_bonus))
 	if max_stamina_bonus != 0:
 		lines.append(_format_int_bonus("Stamina", max_stamina_bonus))
+	if move_speed_bonus != 0.0:
+		lines.append(_format_percent_bonus("Move Speed", move_speed_bonus))
 	if roll_speed_bonus != 0.0:
 		lines.append(_format_percent_bonus("Roll Speed", roll_speed_bonus))
 	if piercing_chance_bonus != 0.0:
@@ -92,10 +133,10 @@ func get_stat_lines() -> PackedStringArray:
 
 
 func _format_int_bonus(stat_name: String, value: int) -> String:
-	var sign := "+" if value > 0 else ""
-	return "%s%s %s" % [sign, value, stat_name]
+	var prefix := "+" if value > 0 else ""
+	return "%s%s %s" % [prefix, value, stat_name]
 
 
 func _format_percent_bonus(stat_name: String, value: float) -> String:
-	var sign := "+" if value > 0.0 else ""
-	return "%s%d%% %s" % [sign, roundi(value * 100.0), stat_name]
+	var prefix := "+" if value > 0.0 else ""
+	return "%s%d%% %s" % [prefix, roundi(value * 100.0), stat_name]

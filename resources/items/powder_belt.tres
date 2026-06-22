@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/icons/items/quickdraw_holster.svg" id="1_31qow"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_edkbe"]
+
+[resource]
+script = ExtResource("2_edkbe")
+item_id = &"powder_belt"
+display_name = "Powder Belt"
+gear_subtype = 1
+combat_class = 4
+description = "Gear — keeps the next shot close at hand."
+icon = ExtResource("1_31qow")
+reload_speed_bonus = 0.2
+fire_rate_bonus = 0.1
