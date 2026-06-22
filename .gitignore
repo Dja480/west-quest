@@ -3,3 +3,5 @@
 /android/
 addons/ziva_agent/bin/windows_x86_64/~libziva_agent.windows.release.x86_64.dll~RFbd382f8.TMP
 addons/ziva_agent/bin/windows_x86_64/~libziva_agent.windows.release.x86_64.dll~RFbd382f8.TMP
+# Local Ziva runtime binary; GitHub rejects files above 100 MB.
+addons/ziva_agent/zivacode/windows_x86_64/zivacode.exe
