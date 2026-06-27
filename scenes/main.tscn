@@ -1,20 +1,21 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://dxde2u67de3sj"]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
-[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="2_hud"]
-[ext_resource type="Script" path="res://scripts/ui/inventory_menu.gd" id="3_inventory_menu"]
-[ext_resource type="PackedScene" path="res://scenes/world_editor.tscn" id="4_world"]
+[ext_resource type="Script" uid="uid://bi3f8rgwdnjds" path="res://scripts/ui/game_hud.gd" id="2_hud"]
+[ext_resource type="Script" uid="uid://c45nqxn0pt33x" path="res://scripts/ui/inventory_menu.gd" id="3_inventory_menu"]
+[ext_resource type="PackedScene" uid="uid://oreb7guc3vl4" path="res://scenes/world_editor.tscn" id="4_world"]
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=1947095197]
 
-[node name="WorldEditor" parent="." instance=ExtResource("4_world")]
+[node name="WorldEditor" parent="." unique_id=1456889171 instance=ExtResource("4_world")]
+position = Vector2(1040, 882)
 
-[node name="Player" parent="." instance=ExtResource("1_player")]
-position = Vector2(0, 64)
+[node name="Player" parent="." unique_id=844824996 instance=ExtResource("1_player")]
+position = Vector2(1211, 889)
 
-[node name="GameHud" type="CanvasLayer" parent="."]
+[node name="GameHud" type="CanvasLayer" parent="." unique_id=1347079438]
 script = ExtResource("2_hud")
 
-[node name="InventoryMenu" type="CanvasLayer" parent="."]
+[node name="InventoryMenu" type="CanvasLayer" parent="." unique_id=164308865]
 layer = 5
 script = ExtResource("3_inventory_menu")

@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/generated/fivefold_villager_frame_0.png" id="1_villagers"]
+
+[node name="FoxSmith" type="Node2D"]
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -38)
+texture = ExtResource("1_villagers")
+region_enabled = true
+region_rect = Rect2(8, 12, 42, 76)
+
